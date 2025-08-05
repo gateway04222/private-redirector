@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Redirector</title>
+  <script>
+    async function redirect() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('c');
+      if (!code) {
+        document.body.innerText = '❌ No code provided.';
+        return;
+      }
+      const response = await fetch('redirects.json');
+      const redirects = await response.json();
+      const url = redirects[code];
+      if (url) {
+        window.location.href = url;
+      } else {
+        document.body.innerText = '🔒 Invalid or expired code.';
+      }
+    }
+    window.onload = redirect;
+  </script>
+</head>
+<body>
+  Loading...
+</body>
+</html>
